@@ -1,23 +1,25 @@
 # Day 03: 组件体系全览
 
 ## 学习目标
+
 理解 Eino 的组件抽象，知道有哪些核心组件及其接口。
 
-## 代码说明
-- 为 6 大组件创建 Mock 实现：ChatModel、Tool、PromptTemplate、Retriever、Embedder、Indexer
-- 额外演示 DocumentLoader 和 DocumentTransformer
-- 展示 `utils.InferTool` 自动从 Go struct 推断工具 schema
-- 展示 schema.Message 在组件间的流转路径
+## 核心知识点
 
-## 验证方法
-```bash
-go run main.go
-```
+- 六大核心组件：ChatModel、Tool、PromptTemplate、Retriever、Document Loader、Lambda
+- 组件接口设计：统一的 Input/Output/Option/Stream 范式
+- 组件的可组合性：每个组件都可以独立使用，也可以参与编排
+- 内置实现 vs 自定义实现
 
-### 验证标准
-- 6 大组件全部显示 ✅
-- PromptTemplate 输出 2 条消息（System + User）
-- InferTool 成功创建工具
+## 练习说明
 
-## 参考资源
-- [组件设计文档](https://www.cloudwego.io/zh/docs/eino/overview/components/)
+1. 运行 `go run ./day03/skeleton/`，根据 TODO 提示补全代码
+2. 理解每个组件的核心接口方法
+3. 尝试自己写一个自定义 Tool（如 GrepTool）
+4. 对照 `solution/` 目录验证
+
+## 验证标准
+
+- 六大组件的接口签名理解正确
+- Mock 实现验证通过
+- PromptTemplate 与真实 ChatModel 串联成功

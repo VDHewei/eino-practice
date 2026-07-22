@@ -1,25 +1,27 @@
-# Day 06: 周末练习日 - 带工具的对话助手
+# Day 06: 综合练习 - 带工具的对话助手
 
 ## 学习目标
+
 综合运用 Day 1-5 知识，构建一个完整的带工具对话助手。
 
-## 代码说明
-- **SmartMockChatModel**：根据用户输入内容决定调用哪个工具
-- 3 个工具：天气查询、四则运算、时间查询
-- 多轮对话：维护 history 实现上下文连续
-- 完整 Tool Calling 流程：LLM决策 → 参数提取 → 工具执行 → 结果回传 → 最终回复
+## 核心知识点
 
-## 验证方法
-```bash
-go run main.go
-```
+- 多工具注册与选择
+- 对话上下文管理（多轮对话）
+- 错误处理与重试策略
+- 端到端调试技巧
 
-### 验证标准
-- 天气查询触发 get_weather 工具
-- 计算请求触发 calculator 工具，结果正确
-- 时间查询触发 get_time 工具
-- 普通问候不触发工具，直接回复
+## 练习说明
 
-## 参考资源
-- [Todo Agent 示例](https://github.com/cloudwego/eino-examples/tree/main/quickstart/todoagent)
-- [Tool Call Agent](https://github.com/cloudwego/eino-examples/tree/main/compose/graph/tool_call_once)
+1. 运行 `go run ./day06/skeleton/`，根据 TODO 提示补全代码
+2. 构建一个"编程助手"，包含 3 个工具
+3. 实现多轮对话（维护 History）
+4. 测试 LLM 在不同问题下选择不同工具的行为
+5. 对照 `solution/` 目录验证
+
+## 验证标准
+
+- 多工具注册成功
+- LLM 根据意图选择正确工具
+- 多轮对话上下文连贯
+- Tool Calling 完整流程跑通

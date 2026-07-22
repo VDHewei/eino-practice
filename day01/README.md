@@ -1,29 +1,24 @@
 # Day 01: 环境搭建与 Eino 全景概览
 
 ## 学习目标
+
 搭建开发环境，理解 Eino 的定位、架构和核心价值。
 
-## 代码说明
-本模块不依赖外部 LLM API，纯 Go 代码展示：
-1. Go 环境检查（版本、平台）
-2. Eino 框架分层架构图
-3. CloudWeGo 生态定位
-4. 核心设计理念
-5. 六大核心组件概览
-6. 与 LangChain 对比
-7. 21天学习路径
+## 核心知识点
 
-## 验证方法
-```bash
-go run main.go
-```
+- CloudWeGo 生态定位（Kitex/Hertz/Eino 的关系）
+- Eino 的分层架构：组件层 → 编排层 → ADK 层 → DevOps 工具层
+- 核心设计理念：强类型、流式优先、可观测
+- 与 Python LangChain 的设计差异对比
 
-### 验证标准
-- 程序正常退出（exit code 0）
-- 输出包含 "Go 版本" 和 "环境就绪"
-- 输出 Eino 架构图和组件列表
+## 练习说明
 
-## 参考资源
-- [Eino 官方文档](https://www.cloudwego.io/zh/docs/eino/)
-- [Eino GitHub](https://github.com/cloudwego/eino)
-- [开源公告](https://www.cloudwego.io/zh/docs/eino/overview/eino_open_source/)
+1. 运行 `go run ./day01/skeleton/`，确认环境就绪
+2. 对照输出理解 Eino 架构分层
+3. 修改代码：尝试打印更多 Go 环境信息（如 NumCPU）
+
+## 验证标准
+
+- Go 版本 >= 1.18
+- Eino 依赖可导入
+- LLM 配置正确读取环境变量

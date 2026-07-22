@@ -1,31 +1,25 @@
 # Day 05: 自定义 Tool 开发
 
 ## 学习目标
+
 学会定义和注册自定义工具，让 LLM 能调用外部功能。
 
-## 代码说明
-演示三种创建工具的方式：
-1. **结构体实现**：实现 `tool.InvokableTool` 接口（Info + InvokableRun）— WeatherTool
-2. **utils.NewTool**：手动定义 schema + 传入函数 — CalculatorTool
-3. **utils.InferTool**：从 Go struct 自动推断 schema — TimeTool
+## 核心知识点
 
-### Tool Calling 完整流程
-1. `chatModel.BindTools(toolInfos)` 注册工具
-2. LLM 返回 ToolCalls（选择工具 + 生成参数）
-3. `tool.InvokableRun(ctx, argumentsJSON)` 执行工具
-4. 结果包装为 ToolMessage 回传 LLM
-5. LLM 基于工具结果生成最终回复
+- Tool 接口定义：Info() / InvokableRun()
+- 工具的 JSON Schema 参数描述（供 LLM 理解）
+- 三种工具创建方式：结构体实现、NewTool、InferTool
+- Tool Calling 的完整流程：LLM 决策 → 参数提取 → 工具执行 → 结果回传
 
-## 验证方法
-```bash
-go run main.go
-```
+## 练习说明
 
-### 验证标准
-- WeatherTool 输出天气信息
-- CalculatorTool 四种运算结果正确
-- InferTool 自动推断参数 schema
+1. 运行 `go run ./day05/skeleton/`，根据 TODO 提示补全代码
+2. 实现 WeatherTool、CalculatorTool、TimeTool
+3. 将工具绑定到 ChatModel，验证 LLM 能正确选择和调用
+4. 对照 `solution/` 目录验证
 
-## 参考资源
-- [Tool 开发文档](https://www.cloudwego.io/zh/docs/eino/overview/tool/)
-- [Todo Agent 示例](https://github.com/cloudwego/eino-examples/tree/main/quickstart/todoagent)
+## 验证标准
+
+- 3种工具创建方式全部可用
+- 工具绑定到 ChatModel 成功
+- LLM 能根据问题选择正确的工具
